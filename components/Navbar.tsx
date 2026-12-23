@@ -61,6 +61,10 @@ const SERVICES_DROPDOWN = [
         href: "/services/lms",
       },
       {
+        name: "Content Digitization",
+        href: "/services/digital-learning",
+      },
+      {
         name: "Credentials & Certification",
         href: "/reskilling#credentials-certification",
       },
