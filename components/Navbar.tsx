@@ -58,7 +58,11 @@ const SERVICES_DROPDOWN = [
       },
       {
         name: "Platform Deployment & LMS",
-        href: "/reskilling#coursera-enterprise-deployment",
+        href: "/services/lms",
+      },
+      {
+        name: "Content Digitization",
+        href: "/services/digital-learning",
       },
       {
         name: "Credentials & Certification",

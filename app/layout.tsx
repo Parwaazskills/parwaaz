@@ -8,6 +8,7 @@ import CustomCursor from "@/components/CustomCursor";
 import ScrollToTopIndicator from "@/components/ScrollToTopIndicator";
 import ThemeToggle from "@/components/ThemeToggle";
 import MetaPixelPageView from "@/components/MetaPixelPageView";
+import { JsonLd, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -25,8 +26,9 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Parwaaz",
-  description: "Parwaaz landing page",
+  description: "Parwaaz builds workforce capability, AI and digital infrastructure and talent pathways for governments and businesses in Pakistan and the GCC.",
 };
 
 export default function RootLayout({
@@ -121,6 +123,19 @@ export default function RootLayout({
         {/* ================================ */}
         {/* Existing Components */}
         {/* ================================ */}
+
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            name: "Parwaaz",
+            url: SITE_URL,
+            logo: `${SITE_URL}/parwaaz-logo.png`,
+            email: "contact@parwaaz.co",
+            telephone: "+923002855800",
+            sameAs: ["https://www.linkedin.com/company/parwaazskills/"],
+          }}
+        />
 
         <CustomCursor />
         <ScrollToTopIndicator />
