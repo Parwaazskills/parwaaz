@@ -5,6 +5,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SearchModal from "@/components/SearchModal";
+import ProcessFlow, { unpackArt, reshapeArt, buildArt, phoneArt } from "@/components/ProcessFlow";
 
 const services = [
   ["Digitization", "Your material", "Manuals, slides and sessions rebuilt as interactive courses, not files to scroll through"],
@@ -12,10 +13,10 @@ const services = [
 ];
 
 const steps = [
-  ["Unpack", "we find what your people most need to learn."],
-  ["Reshape", "long documents become short lessons with practice and quizzes."],
-  ["Build", "you review each course before anyone else sees it."],
-  ["Launch", "on the Parwaaz LMS or yours, with progress you can track."],
+  { name: "Unpack", text: "We find what your people most need to learn.", art: unpackArt },
+  { name: "Reshape", text: "Long documents become short lessons with practice and quizzes.", art: reshapeArt },
+  { name: "Build", text: "You review each course before anyone else sees it.", art: buildArt },
+  { name: "Launch", text: "On the Parwaaz LMS or yours, with progress you can track.", art: phoneArt },
 ];
 
 const questions = [
@@ -92,16 +93,7 @@ export default function DigitalLearningPage() {
           </div>
         </section>
 
-        <section className="lms-section">
-          <h2>From shelf to screen</h2>
-          <ol>
-            {steps.map(([name, text]) => (
-              <li key={name}>
-                <strong>{name}:</strong> {text}
-              </li>
-            ))}
-          </ol>
-        </section>
+        <ProcessFlow title="From shelf to" accent="screen" steps={steps} cta="Digitize my training" />
 
         <section className="lms-section">
           <h2>Common questions</h2>
