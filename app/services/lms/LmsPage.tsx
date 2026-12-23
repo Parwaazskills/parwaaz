@@ -5,6 +5,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SearchModal from "@/components/SearchModal";
+import ProcessFlow, { understandArt, chooseArt, setupArt, supportArt } from "@/components/ProcessFlow";
 
 const platforms = [
   ["Parwaaz LMS", "Your own courses, brand and processes", "A learning management system we build and shape around your organisation"],
@@ -14,10 +15,10 @@ const platforms = [
 ];
 
 const steps = [
-  ["Understand", "who needs to learn what, and why."],
-  ["Choose", "the platform that fits your goals and budget."],
-  ["Set up", "your branding, users and courses."],
-  ["Launch and support", "we help your people start, then track progress with you."],
+  { name: "Understand", text: "Who needs to learn what, and why.", art: understandArt },
+  { name: "Choose", text: "The platform that fits your goals and budget.", art: chooseArt },
+  { name: "Set up", text: "Your branding, users and courses.", art: setupArt },
+  { name: "Launch and support", text: "We help your people start, then track progress with you.", art: supportArt },
 ];
 
 const questions = [
@@ -104,16 +105,7 @@ export default function LmsPage() {
           </p>
         </section>
 
-        <section className="lms-section">
-          <h2>From first question to take-off</h2>
-          <ol>
-            {steps.map(([name, text]) => (
-              <li key={name}>
-                <strong>{name}:</strong> {text}
-              </li>
-            ))}
-          </ol>
-        </section>
+        <ProcessFlow title="From first question to" accent="take-off" steps={steps} cta="Talk to us about your LMS" />
 
         <section className="lms-section">
           <h2>Common questions</h2>
