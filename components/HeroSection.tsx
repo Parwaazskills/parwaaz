@@ -114,8 +114,8 @@ export default function HeroSection({ heroBgIndex, setHeroBgIndex }: HeroSection
 
         .hero-bg {
           /* Leaves room under the banner for the partner logos */
-          --hero-h: clamp(480px, calc(100vh - 150px), 760px);
-          --hero-h: clamp(480px, calc(100svh - 150px), 760px);
+          --hero-h: clamp(480px, calc(100vh - 185px), 760px);
+          --hero-h: clamp(480px, calc(100svh - 185px), 760px);
           height: var(--hero-h);
           position: relative;
           width: 100%;
@@ -311,8 +311,8 @@ export default function HeroSection({ heroBgIndex, setHeroBgIndex }: HeroSection
 
         @media (max-width: 768px) {
           .hero-bg {
-            --hero-h: clamp(500px, calc(100vh - 150px), 720px);
-            --hero-h: clamp(500px, calc(100svh - 150px), 720px);
+            --hero-h: clamp(500px, calc(100vh - 160px), 720px);
+            --hero-h: clamp(500px, calc(100svh - 160px), 720px);
             overflow: hidden !important;
           }
 

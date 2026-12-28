@@ -108,14 +108,14 @@ export default function PartnerLogosSection() {
         /* ============ SECTION ============ */
         .collab-section {
           width: 100%;
-          padding: 20px 0 40px;
+          padding: 12px 0 8px;
         }
 
         /* ============ MARQUEE TRACK ============ */
         .collab-shell {
           position: relative;
           overflow: hidden;
-          padding: 8px 0 12px;
+          padding: 4px 0 12px;
           width: 100vw;
           margin-left: calc(50% - 50vw);
           -webkit-mask-image: linear-gradient(
@@ -151,7 +151,7 @@ export default function PartnerLogosSection() {
         /* ============ LOGO CARDS ============ */
         .collab-card {
           width: clamp(150px, 16vw, 200px);
-          height: clamp(68px, 6.5vw, 92px);
+          height: clamp(60px, 5.5vw, 88px);
           flex: 0 0 auto;
           display: flex;
           align-items: center;
@@ -262,14 +262,14 @@ export default function PartnerLogosSection() {
 
         /* ============ MOBILE ============ */
         @media (max-width: 768px) {
-          .collab-section { padding: 16px 0 28px; }
+          .collab-section { padding: 12px 0 4px; }
           .collab-shell { padding-bottom: 12px !important; }
           .collab-nav-box,
           .collab-nav-svg { width: 48px; height: 44px; }
           .collab-glow { width: 38px; height: 38px; }
         }
         @media (max-width: 480px) {
-          .collab-section { padding: 14px 0 24px; }
+          .collab-section { padding: 12px 0 4px; }
           .collab-nav-box,
           .collab-nav-svg { width: 42px; height: 38px; }
           .collab-glow { width: 32px; height: 32px; }
@@ -277,10 +277,18 @@ export default function PartnerLogosSection() {
       `}</style>
 
       <section className="collab-section">
-        {/* Kept compact so the logos show in the first fold */}
+        {/* Heading for the logos, kept compact so both show in the first fold */}
         <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8">
           <div className="text-[12px] font-semibold uppercase tracking-[0.08em] text-black">
             Partners
+          </div>
+          <div className="flex flex-col gap-1 lg:flex-row lg:items-baseline lg:justify-between lg:gap-8">
+            <h2 className="text-[22px] sm:text-[26px] lg:text-[30px] font-bold leading-tight text-black">
+              International Collaborators
+            </h2>
+            <p className="hidden lg:block text-[15px] leading-snug text-black">
+              Trusted by world-class institutions and global partners shaping the future of talent and technology.
+            </p>
           </div>
         </div>
 
@@ -306,6 +314,11 @@ export default function PartnerLogosSection() {
             ))}
           </div>
         </div>
+
+        {/* On phones the description sits under the logos to keep the first fold clear */}
+        <p className="lg:hidden px-4 sm:px-6 text-[13px] leading-snug text-black">
+          Trusted by world-class institutions and global partners shaping the future of talent and technology.
+        </p>
 
         <div data-reveal="zoom" data-reveal-delay="400" className="collab-nav-wrap">
           <div
@@ -338,28 +351,6 @@ export default function PartnerLogosSection() {
             <img src="/button.svg" alt="" className="collab-nav-svg" />
           </div>
         </div>
-        {/* ===== NEW MARQUEE HEADING (matches ClientsSection pattern) ===== */}
-        <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8">
-          <div
-            data-reveal="fade"
-            data-reveal-delay="100"
-            className="gsap-marquee marquee-shell"
-          >
-            <div className="marquee-track">
-              <span className="gsap-clip marquee-text">International Collaborators</span>
-              <span className="marquee-text">International Collaborators</span>
-              <span className="marquee-text">International Collaborators</span>
-            </div>
-          </div>
-          <p
-            data-reveal="up-sm"
-            data-reveal-delay="200"
-            className="gsap-words mt-3 lg:mt-4 text-[14px] lg:text-[15px] text-black"
-          >
-            Trusted by world-class institutions and global partners shaping the future of talent and technology.
-          </p>
-        </div>
-
       </section>
     </>
   );
