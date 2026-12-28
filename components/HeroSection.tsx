@@ -114,8 +114,8 @@ export default function HeroSection({ heroBgIndex, setHeroBgIndex }: HeroSection
 
         .hero-bg {
           /* Leaves room under the banner for the partner logos */
-          --hero-h: clamp(480px, calc(100vh - 185px), 760px);
-          --hero-h: clamp(480px, calc(100svh - 185px), 760px);
+          --hero-h: clamp(420px, calc(100vh - 68px - clamp(40px, 8vw, 110px) - clamp(60px, 5.5vw, 88px)), 760px);
+          --hero-h: clamp(420px, calc(100svh - 68px - clamp(40px, 8vw, 110px) - clamp(60px, 5.5vw, 88px)), 760px);
           height: var(--hero-h);
           position: relative;
           width: 100%;
@@ -184,9 +184,14 @@ export default function HeroSection({ heroBgIndex, setHeroBgIndex }: HeroSection
           .hero-content-wrap { padding-top: 100px; }
         }
 
+        /* Short laptop screens: tighter gaps so the partner logos stay in view */
         @media (min-width: 769px) and (max-height: 760px) {
-          .hero-bg .hero-text-content p { margin-bottom: 14px; }
-          .hero-bg .hero-bg-dots { margin-top: 16px; }
+          .hero-content-wrap { padding-top: 108px; }
+          .hero-bg .hero-text-content h1 { font-size: max(30px, 5.6vh) !important; }
+          .hero-bg .hero-text-content h2 { margin-bottom: 8px; }
+          .hero-bg .hero-text-content p { margin-bottom: 12px; }
+          .hero-bg .hero-btn { height: 40px; }
+          .hero-bg .hero-bg-dots { margin-top: 10px; }
         }
 
         .hero-content-grid {

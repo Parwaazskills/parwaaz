@@ -9,7 +9,7 @@ export const heroSlides: HeroSlide[] = [
   {
     title: "Building Future-Ready Workforce & Digital Ecosystems",
     subtitle: "That Make The World Better",
-    desc: "Helping governments, enterprises, and global partners build workforce capability, digital infrastructure, and market expansion pathways across emerging economies.",
+    desc: "Helping governments and enterprises build skills, digital infrastructure and market growth in emerging economies.",
     bg: "/back-image.webp",
   },
   {

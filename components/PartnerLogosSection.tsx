@@ -260,16 +260,23 @@ export default function PartnerLogosSection() {
         .collab-nav-hit-prev { left: 0; }
         .collab-nav-hit-next { right: 0; }
 
+        /* Short laptop screens: trim the strip's gaps, not its heading size */
+        @media (min-width: 769px) and (max-height: 700px) {
+          .collab-section { padding-top: 6px; }
+          .collab-section .marquee-shell { padding: 0; }
+          .collab-section .collab-shell { padding-top: 0; margin-top: 0; }
+        }
+
         /* ============ MOBILE ============ */
         @media (max-width: 768px) {
-          .collab-section { padding: 12px 0 4px; }
+          .collab-section { padding: 8px 0 4px; }
           .collab-shell { padding-bottom: 12px !important; }
           .collab-nav-box,
           .collab-nav-svg { width: 48px; height: 44px; }
           .collab-glow { width: 38px; height: 38px; }
         }
         @media (max-width: 480px) {
-          .collab-section { padding: 12px 0 4px; }
+          .collab-section { padding: 8px 0 4px; }
           .collab-nav-box,
           .collab-nav-svg { width: 42px; height: 38px; }
           .collab-glow { width: 32px; height: 32px; }
@@ -277,18 +284,25 @@ export default function PartnerLogosSection() {
       `}</style>
 
       <section className="collab-section">
-        {/* Heading for the logos, kept compact so both show in the first fold */}
+        {/* Same label and scrolling title as the other home page sections */}
         <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8">
-          <div className="text-[12px] font-semibold uppercase tracking-[0.08em] text-black">
+          <div
+            className="mb-1 uppercase tracking-[0.08em] text-black"
+            style={{
+              fontSize: "18px",
+              fontWeight: 500,
+              fontFamily: "var(--font-montserrat), sans-serif",
+            }}
+          >
             Partners
           </div>
-          <div className="flex flex-col gap-1 lg:flex-row lg:items-baseline lg:justify-between lg:gap-8">
-            <h2 className="text-[22px] sm:text-[26px] lg:text-[30px] font-bold leading-tight text-black">
-              International Collaborators
-            </h2>
-            <p className="hidden lg:block text-[15px] leading-snug text-black">
-              Trusted by world-class institutions and global partners shaping the future of talent and technology.
-            </p>
+          <div className="gsap-marquee marquee-shell">
+            <div className="marquee-track">
+              <span className="marquee-text">International Collaborators</span>
+              <span className="marquee-text">International Collaborators</span>
+              <span className="marquee-text">International Collaborators</span>
+              <span className="marquee-text">International Collaborators</span>
+            </div>
           </div>
         </div>
 
@@ -315,8 +329,7 @@ export default function PartnerLogosSection() {
           </div>
         </div>
 
-        {/* On phones the description sits under the logos to keep the first fold clear */}
-        <p className="lg:hidden px-4 sm:px-6 text-[13px] leading-snug text-black">
+        <p className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8 text-[14px] lg:text-[15px] text-black">
           Trusted by world-class institutions and global partners shaping the future of talent and technology.
         </p>
 
