@@ -14,13 +14,13 @@ export default function PartnerLogosSection() {
   const autoplayTimerRef = useRef<NodeJS.Timeout | null>(null);
 
   const partnerLogos = [
-    { src: "/wef.png", name: "World Economic Forum" },
+    { src: "/wef.webp", name: "World Economic Forum" },
     { src: "/coursera.png", name: "Coursera" },
     { src: "/educative.png", name: "Educative" },
-    { src: "/pearson.png", name: "Pearson" },
-    { src: "/tuv-rheinland.png", name: "TÜV Rheinland" },
-    { src: "/dost-cargo.png", name: "Dost Cargo" },
-    { src: "/practice-hub.png", name: "Practice Hub" },
+    { src: "/pearson.webp", name: "Pearson" },
+    { src: "/tuv-rheinland.webp", name: "TÜV Rheinland" },
+    { src: "/dost-cargo.webp", name: "Dost Cargo" },
+    { src: "/practice-hub.webp", name: "Practice Hub" },
   ];
 
   const total = partnerLogos.length;
