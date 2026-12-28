@@ -113,9 +113,10 @@ export default function HeroSection({ heroBgIndex, setHeroBgIndex }: HeroSection
         }
 
         .hero-bg {
-          height: 760px;
-          min-height: 760px;
-          max-height: 760px;
+          /* Leaves room under the banner for the partner logos */
+          --hero-h: clamp(480px, calc(100vh - 150px), 760px);
+          --hero-h: clamp(480px, calc(100svh - 150px), 760px);
+          height: var(--hero-h);
           position: relative;
           width: 100%;
           background: #000;
@@ -178,6 +179,16 @@ export default function HeroSection({ heroBgIndex, setHeroBgIndex }: HeroSection
           }
         }
 
+        /* Desktop: keep the headline below the menu, tighten on short screens */
+        @media (min-width: 769px) {
+          .hero-content-wrap { padding-top: 100px; }
+        }
+
+        @media (min-width: 769px) and (max-height: 760px) {
+          .hero-bg .hero-text-content p { margin-bottom: 14px; }
+          .hero-bg .hero-bg-dots { margin-top: 16px; }
+        }
+
         .hero-content-grid {
           width: 100%;
           display: grid;
@@ -204,7 +215,7 @@ export default function HeroSection({ heroBgIndex, setHeroBgIndex }: HeroSection
           align-items: center;
           justify-content: flex-start;
           gap: 10px;
-          margin-top: 48px;
+          margin-top: clamp(16px, 4svh, 48px);
           z-index: 20;
         }
 
@@ -262,6 +273,17 @@ export default function HeroSection({ heroBgIndex, setHeroBgIndex }: HeroSection
           }
         }
 
+        /* Keep the robot clear of the menu on shorter screens */
+        .hero-bg .hero-robot-wrap {
+          max-width: min(560px, calc(var(--hero-h) - 120px));
+        }
+
+        @media (min-width: 1536px) {
+          .hero-bg .hero-robot-wrap {
+            max-width: min(620px, calc(var(--hero-h) - 120px));
+          }
+        }
+
         .hero-robot-inner {
           position: relative;
           width: 100%;
@@ -289,9 +311,8 @@ export default function HeroSection({ heroBgIndex, setHeroBgIndex }: HeroSection
 
         @media (max-width: 768px) {
           .hero-bg {
-            height: 720px !important;
-            min-height: 720px !important;
-            max-height: 720px !important;
+            --hero-h: clamp(500px, calc(100vh - 150px), 720px);
+            --hero-h: clamp(500px, calc(100svh - 150px), 720px);
             overflow: hidden !important;
           }
 
@@ -322,14 +343,14 @@ export default function HeroSection({ heroBgIndex, setHeroBgIndex }: HeroSection
           }
 
           .hero-bg-dots {
-            margin-top: 118px;
+            margin-top: clamp(20px, 6svh, 64px);
             gap: 10px;
           }
         }
 
         @media (max-width: 480px) {
           .hero-bg-dots {
-            margin-top: 100px;
+            margin-top: clamp(16px, 5svh, 56px);
           }
         }
 
@@ -396,7 +417,7 @@ export default function HeroSection({ heroBgIndex, setHeroBgIndex }: HeroSection
                 key={`hero-title-${heroBgIndex}`}
                 className="gsap-hero-title hero-anim-slide-up mb-2 font-extrabold leading-[.95] tracking-[-0.05em] text-[#00fe4e] drop-shadow-[0_0_20px_rgba(0,254,78,.35)]"
                 style={{
-                  fontSize: "clamp(32px, 5vw, 56px)",
+                  fontSize: "min(clamp(32px, 5vw, 56px), max(32px, 6.4vh))",
                   fontFamily: "var(--font-montserrat), sans-serif",
                 }}
               >
