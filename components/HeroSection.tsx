@@ -113,10 +113,9 @@ export default function HeroSection({ heroBgIndex, setHeroBgIndex }: HeroSection
         }
 
         .hero-bg {
-          /* Leaves room under the banner for the partner logos */
-          --hero-h: clamp(420px, calc(100vh - 68px - clamp(40px, 8vw, 110px) - clamp(60px, 5.5vw, 88px)), 760px);
-          --hero-h: clamp(420px, calc(100svh - 68px - clamp(40px, 8vw, 110px) - clamp(60px, 5.5vw, 88px)), 760px);
-          height: var(--hero-h);
+          height: 760px;
+          min-height: 760px;
+          max-height: 760px;
           position: relative;
           width: 100%;
           background: #000;
@@ -179,21 +178,6 @@ export default function HeroSection({ heroBgIndex, setHeroBgIndex }: HeroSection
           }
         }
 
-        /* Desktop: keep the headline below the menu, tighten on short screens */
-        @media (min-width: 769px) {
-          .hero-content-wrap { padding-top: 100px; }
-        }
-
-        /* Short laptop screens: tighter gaps so the partner logos stay in view */
-        @media (min-width: 769px) and (max-height: 760px) {
-          .hero-content-wrap { padding-top: 108px; }
-          .hero-bg .hero-text-content h1 { font-size: max(30px, 5.6vh) !important; }
-          .hero-bg .hero-text-content h2 { margin-bottom: 8px; }
-          .hero-bg .hero-text-content p { margin-bottom: 12px; }
-          .hero-bg .hero-btn { height: 40px; }
-          .hero-bg .hero-bg-dots { margin-top: 10px; }
-        }
-
         .hero-content-grid {
           width: 100%;
           display: grid;
@@ -220,7 +204,7 @@ export default function HeroSection({ heroBgIndex, setHeroBgIndex }: HeroSection
           align-items: center;
           justify-content: flex-start;
           gap: 10px;
-          margin-top: clamp(16px, 4svh, 48px);
+          margin-top: 48px;
           z-index: 20;
         }
 
@@ -278,17 +262,6 @@ export default function HeroSection({ heroBgIndex, setHeroBgIndex }: HeroSection
           }
         }
 
-        /* Keep the robot clear of the menu on shorter screens */
-        .hero-bg .hero-robot-wrap {
-          max-width: min(560px, calc(var(--hero-h) - 120px));
-        }
-
-        @media (min-width: 1536px) {
-          .hero-bg .hero-robot-wrap {
-            max-width: min(620px, calc(var(--hero-h) - 120px));
-          }
-        }
-
         .hero-robot-inner {
           position: relative;
           width: 100%;
@@ -316,8 +289,9 @@ export default function HeroSection({ heroBgIndex, setHeroBgIndex }: HeroSection
 
         @media (max-width: 768px) {
           .hero-bg {
-            --hero-h: clamp(500px, calc(100vh - 160px), 720px);
-            --hero-h: clamp(500px, calc(100svh - 160px), 720px);
+            height: 720px !important;
+            min-height: 720px !important;
+            max-height: 720px !important;
             overflow: hidden !important;
           }
 
@@ -348,14 +322,14 @@ export default function HeroSection({ heroBgIndex, setHeroBgIndex }: HeroSection
           }
 
           .hero-bg-dots {
-            margin-top: clamp(20px, 6svh, 64px);
+            margin-top: 118px;
             gap: 10px;
           }
         }
 
         @media (max-width: 480px) {
           .hero-bg-dots {
-            margin-top: clamp(16px, 5svh, 56px);
+            margin-top: 100px;
           }
         }
 
@@ -422,7 +396,7 @@ export default function HeroSection({ heroBgIndex, setHeroBgIndex }: HeroSection
                 key={`hero-title-${heroBgIndex}`}
                 className="gsap-hero-title hero-anim-slide-up mb-2 font-extrabold leading-[.95] tracking-[-0.05em] text-[#00fe4e] drop-shadow-[0_0_20px_rgba(0,254,78,.35)]"
                 style={{
-                  fontSize: "min(clamp(32px, 5vw, 56px), max(32px, 6.4vh))",
+                  fontSize: "clamp(32px, 5vw, 56px)",
                   fontFamily: "var(--font-montserrat), sans-serif",
                 }}
               >

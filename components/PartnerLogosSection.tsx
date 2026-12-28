@@ -108,14 +108,14 @@ export default function PartnerLogosSection() {
         /* ============ SECTION ============ */
         .collab-section {
           width: 100%;
-          padding: 12px 0 8px;
+          padding: 90px 0 40px;
         }
 
         /* ============ MARQUEE TRACK ============ */
         .collab-shell {
           position: relative;
           overflow: hidden;
-          padding: 4px 0 12px;
+          padding: 16px 0 24px;
           width: 100vw;
           margin-left: calc(50% - 50vw);
           -webkit-mask-image: linear-gradient(
@@ -151,7 +151,7 @@ export default function PartnerLogosSection() {
         /* ============ LOGO CARDS ============ */
         .collab-card {
           width: clamp(150px, 16vw, 200px);
-          height: clamp(60px, 5.5vw, 88px);
+          height: clamp(80px, 9vw, 110px);
           flex: 0 0 auto;
           display: flex;
           align-items: center;
@@ -185,8 +185,8 @@ export default function PartnerLogosSection() {
         .collab-nav-wrap {
           display: flex;
           justify-content: center;
-          margin-top: 0;
-          padding: 8px 0 32px;
+          margin-top: 12px;
+          padding: 24px 0;
         }
         .collab-nav-box {
           position: relative;
@@ -260,23 +260,16 @@ export default function PartnerLogosSection() {
         .collab-nav-hit-prev { left: 0; }
         .collab-nav-hit-next { right: 0; }
 
-        /* Short laptop screens: trim the strip's gaps, not its heading size */
-        @media (min-width: 769px) and (max-height: 700px) {
-          .collab-section { padding-top: 6px; }
-          .collab-section .marquee-shell { padding: 0; }
-          .collab-section .collab-shell { padding-top: 0; margin-top: 0; }
-        }
-
         /* ============ MOBILE ============ */
         @media (max-width: 768px) {
-          .collab-section { padding: 8px 0 4px; }
+          .collab-section { padding: 60px 0 28px; }
           .collab-shell { padding-bottom: 12px !important; }
           .collab-nav-box,
           .collab-nav-svg { width: 48px; height: 44px; }
           .collab-glow { width: 38px; height: 38px; }
         }
         @media (max-width: 480px) {
-          .collab-section { padding: 8px 0 4px; }
+          .collab-section { padding: 48px 0 24px; }
           .collab-nav-box,
           .collab-nav-svg { width: 42px; height: 38px; }
           .collab-glow { width: 32px; height: 32px; }
@@ -284,31 +277,39 @@ export default function PartnerLogosSection() {
       `}</style>
 
       <section className="collab-section">
-        {/* Same label and scrolling title as the other home page sections */}
+        {/* ===== NEW MARQUEE HEADING (matches ClientsSection pattern) ===== */}
         <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8">
           <div
-            className="mb-1 uppercase tracking-[0.08em] text-black"
-            style={{
-              fontSize: "18px",
-              fontWeight: 500,
-              fontFamily: "var(--font-montserrat), sans-serif",
-            }}
+            data-reveal="up-sm"
+            className="text-[12px] font-semibold uppercase tracking-[0.08em] text-black"
           >
             Partners
           </div>
-          <div className="gsap-marquee marquee-shell">
+          <div
+            data-reveal="fade"
+            data-reveal-delay="100"
+            className="gsap-marquee marquee-shell mt-3"
+          >
             <div className="marquee-track">
-              <span className="marquee-text">International Collaborators</span>
-              <span className="marquee-text">International Collaborators</span>
+              <span className="gsap-clip marquee-text">International Collaborators</span>
               <span className="marquee-text">International Collaborators</span>
               <span className="marquee-text">International Collaborators</span>
             </div>
           </div>
+          <p
+            data-reveal="up-sm"
+            data-reveal-delay="200"
+            className="gsap-words mt-3 lg:mt-4 text-[14px] lg:text-[15px] text-black"
+          >
+            Trusted by world-class institutions and global partners shaping the future of talent and technology.
+          </p>
         </div>
 
         {/* ===== LOGO MARQUEE (unchanged) ===== */}
         <div
-          className="collab-shell mt-1"
+          data-reveal="fade"
+          data-reveal-delay="300"
+          className="collab-shell mt-6 lg:mt-8"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
@@ -328,10 +329,6 @@ export default function PartnerLogosSection() {
             ))}
           </div>
         </div>
-
-        <p className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8 text-[14px] lg:text-[15px] text-black">
-          Trusted by world-class institutions and global partners shaping the future of talent and technology.
-        </p>
 
         <div data-reveal="zoom" data-reveal-delay="400" className="collab-nav-wrap">
           <div
