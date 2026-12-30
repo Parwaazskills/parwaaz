@@ -4,9 +4,9 @@ export type ClientLogo = {
 };
 
 export const clientLogos: ClientLogo[] = [
-  { name: "Toyota", src: "/toyota-logo.png" },
-  { name: "UBL", src: "/ubl-logo.png" },
-  { name: "Systems", src: "/systems-logo.png" },
-  { name: "TÜV Rheinland", src: "/tuv-rheinland.png" },
-  { name: "FPCL", src: "/fpcl-logo.png" },
+  { name: "Toyota", src: "/toyota-logo.webp" },
+  { name: "UBL", src: "/ubl-logo.webp" },
+  { name: "Systems", src: "/systems-logo.webp" },
+  { name: "TÜV Rheinland", src: "/tuv-rheinland.webp" },
+  { name: "FPCL", src: "/fpcl-logo.webp" },
 ];

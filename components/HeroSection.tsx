@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import ReactDOM from "react-dom";
 import { heroSlides } from "@/data/heroSlides";
 import Link from "next/link";
 
@@ -12,6 +13,20 @@ interface HeroSectionProps {
 export default function HeroSection({ heroBgIndex, setHeroBgIndex }: HeroSectionProps) {
   const [showRobot, setShowRobot] = useState(heroBgIndex === 0);
   const [robotExiting, setRobotExiting] = useState(false);
+  const [loadAllSlides, setLoadAllSlides] = useState(false);
+
+  // Fetch the first banner early; the others wait until the page has loaded.
+  ReactDOM.preload(heroSlides[0].bg, { as: "image", fetchPriority: "high" });
+
+  useEffect(() => {
+    const loadRest = () => setLoadAllSlides(true);
+    if (document.readyState === "complete") {
+      loadRest();
+      return;
+    }
+    window.addEventListener("load", loadRest, { once: true });
+    return () => window.removeEventListener("load", loadRest);
+  }, []);
 
   useEffect(() => {
     let timeout: ReturnType<typeof setTimeout>;
@@ -353,7 +368,11 @@ export default function HeroSection({ heroBgIndex, setHeroBgIndex }: HeroSection
             className={`hero-bg-layer hero-bg-layer-${i} ${
               i === heroBgIndex ? "is-active" : ""
             }`}
-            style={{ backgroundImage: `url(${slide.bg})` }}
+            style={
+              loadAllSlides || i === 0 || i === heroBgIndex
+                ? { backgroundImage: `url(${slide.bg})` }
+                : undefined
+            }
           />
         ))}
 

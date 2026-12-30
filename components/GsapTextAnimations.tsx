@@ -73,15 +73,22 @@ export default function GsapTextAnimations() {
       el.dataset.gsapOriginal = original;
       el.textContent = "";
       const frag = document.createDocumentFragment();
-      Array.from(original).forEach((ch) => {
-        if (ch === " ") {
+      original.split(/(\s+)/).forEach((word) => {
+        if (!word) return;
+        if (/^\s+$/.test(word)) {
           frag.appendChild(document.createTextNode(" "));
           return;
         }
-        const span = document.createElement("span");
-        span.className = "gsap-char";
-        span.textContent = ch;
-        frag.appendChild(span);
+        // Keep each word's letters together so lines only break between words
+        const wrap = document.createElement("span");
+        wrap.style.whiteSpace = "nowrap";
+        Array.from(word).forEach((ch) => {
+          const span = document.createElement("span");
+          span.className = "gsap-char";
+          span.textContent = ch;
+          wrap.appendChild(span);
+        });
+        frag.appendChild(wrap);
       });
       el.appendChild(frag);
       el.dataset.gsapSplit = "chars";

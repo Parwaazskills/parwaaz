@@ -9,25 +9,25 @@ export const teamMembers: TeamMember[] = [
   {
     name: "SHAHBAN SHOUKAT",
     role: "Co-Founder",
-    img: "/team-shahban.png",
+    img: "/team-shahban.webp",
     linkedin: "https://www.linkedin.com/in/shahban-shoukat-a50321250/",
   },
   {
     name: "SHERJEEL USMANI",
     role: "Co-Founder",
-    img: "/team-sharjeel.png",
+    img: "/team-sharjeel.webp",
     linkedin: "https://www.linkedin.com/in/muhammad-sherjeel-pasha-usmani-21444665/",
   },
   {
     name: "OMAR NAEEM",
     role: "Investment Advisor",
-    img: "/team-omar.png",
+    img: "/team-omar.webp",
     linkedin: "https://www.linkedin.com/",
   },
   {
     name: "SALMAN FAYYAZ",
     role: "Head Marketing & Growth",
-    img: "/team-salman.png",
+    img: "/team-salman.webp",
     linkedin: "https://www.linkedin.com/in/salmanfayyaz/",
   },
 ];

@@ -16,7 +16,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     name: "Nicols Notis",
-    img: "/tuv-rheinland.png",
+    img: "/tuv-rheinland.webp",
     stars: 5,
     text: "“Parwaaz demonstrated strong operational capability and responsiveness throughout the recruitment and deployment process. Their understanding of workforce requirements and execution standards made them a reliable placement partner.”",
     designation: "— Regional Operations Team, TÜV Rheinland",
@@ -37,7 +37,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     name: "Syed Naveed Ul Zafar",
-    img: "/ubl-logo.png",
+    img: "/ubl-logo.webp",
     stars: 5,
     text: "“Parwaaz brought a structured and future-focused approach to digital learning. Their ability to align global learning pathways with industry requirements helped create meaningful capability development across teams.”",
     designation: "— Head of People Development, UBL",
